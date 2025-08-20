@@ -1,0 +1,66 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e293b;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#020617;stop-opacity:1" />
+    </linearGradient>
+    
+    <radialGradient id="lightGlow" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.6" />
+      <stop offset="70%" style="stop-color:#1d4ed8;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:0" />
+    </radialGradient>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#bgGradient)"/>
+  
+  <!-- LED Light Effects -->
+  <circle cx="200" cy="200" r="100" fill="url(#lightGlow)" opacity="0.7"/>
+  <circle cx="1720" cy="300" r="80" fill="url(#lightGlow)" opacity="0.5"/>
+  <circle cx="500" cy="800" r="120" fill="url(#lightGlow)" opacity="0.6"/>
+  <circle cx="1400" cy="700" r="90" fill="url(#lightGlow)" opacity="0.4"/>
+  
+  <!-- LED Strips -->
+  <rect x="100" y="100" width="400" height="6" rx="3" fill="#3b82f6" opacity="0.8" filter="url(#glow)"/>
+  <rect x="1400" y="200" width="300" height="6" rx="3" fill="#60a5fa" opacity="0.7" filter="url(#glow)"/>
+  <rect x="200" y="900" width="500" height="6" rx="3" fill="#1d4ed8" opacity="0.6" filter="url(#glow)"/>
+  
+  <!-- Circuit Board Pattern -->
+  <g opacity="0.1" stroke="#3b82f6" stroke-width="1" fill="none">
+    <path d="M0,400 L200,400 L200,300 L400,300"/>
+    <path d="M600,100 L600,300 L800,300 L800,500"/>
+    <path d="M1000,200 L1200,200 L1200,400 L1400,400"/>
+    <path d="M1600,600 L1600,800 L1800,800 L1800,1000"/>
+    
+    <!-- Connection points -->
+    <circle cx="200" cy="400" r="3" fill="#3b82f6"/>
+    <circle cx="400" cy="300" r="3" fill="#3b82f6"/>
+    <circle cx="600" cy="300" r="3" fill="#3b82f6"/>
+    <circle cx="800" cy="500" r="3" fill="#3b82f6"/>
+    <circle cx="1200" cy="200" r="3" fill="#3b82f6"/>
+    <circle cx="1400" cy="400" r="3" fill="#3b82f6"/>
+    <circle cx="1600" cy="800" r="3" fill="#3b82f6"/>
+    <circle cx="1800" cy="1000" r="3" fill="#3b82f6"/>
+  </g>
+  
+  <!-- Floating LED particles -->
+  <g opacity="0.8">
+    <circle cx="300" cy="150" r="2" fill="#60a5fa" filter="url(#glow)"/>
+    <circle cx="800" cy="250" r="1.5" fill="#3b82f6" filter="url(#glow)"/>
+    <circle cx="1200" cy="350" r="2.5" fill="#1d4ed8" filter="url(#glow)"/>
+    <circle cx="600" cy="450" r="1" fill="#60a5fa" filter="url(#glow)"/>
+    <circle cx="1500" cy="150" r="2" fill="#3b82f6" filter="url(#glow)"/>
+    <circle cx="400" cy="750" r="1.5" fill="#1d4ed8" filter="url(#glow)"/>
+    <circle cx="1100" cy="850" r="2" fill="#60a5fa" filter="url(#glow)"/>
+  </g>
+</svg>
