@@ -28,7 +28,13 @@ const navigation = [
     name: 'Products', 
     href: '#products',
     submenu: [
-      { name: 'PCT Family', href: '#pct-family' },
+      { 
+        name: 'PCT Family', 
+        href: '#pct-family',
+        submenu: [
+          { name: 'EB2835-B1P1', href: '#eb2835-b1p1' }
+        ]
+      },
       { name: 'EMC Family', href: '#emc-family' },
       { name: 'XPH Family', href: '#xph-family' },
       { name: 'PLUS Family', href: '#plus-family' },
@@ -54,7 +60,7 @@ export function NavigationBar() {
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null)
 
   return (
-    <nav className="bg-gradient-to-r from-slate-800 to-slate-900 border-b-2 border-blue-600 shadow-lg sticky top-0 z-40">
+    <nav className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-40">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-center">
           {/* Desktop Navigation */}
@@ -69,9 +75,9 @@ export function NavigationBar() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "flex items-center space-x-1 px-4 py-3 text-sm font-medium transition-all duration-300",
-                    "hover:text-blue-400 hover:bg-blue-600/20 rounded-md transform hover:scale-105",
-                    "text-white border-b-2 border-transparent hover:border-blue-400"
+                    "flex items-center space-x-1 px-4 py-3 text-lg font-medium transition-all duration-300",
+                    "hover:text-blue-600 hover:bg-blue-50 rounded-md transform hover:scale-105",
+                    "text-gray-700 border-b-2 border-transparent hover:border-blue-400"
                   )}
                 >
                   <span>{item.name}</span>
@@ -86,19 +92,46 @@ export function NavigationBar() {
                 {/* Desktop Submenu */}
                 {item.submenu && (
                   <div className={cn(
-                    "absolute top-full left-0 mt-2 w-64 bg-gradient-to-b from-slate-800 to-slate-900 rounded-lg shadow-2xl border border-blue-600/30",
+                    "absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200",
                     "opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0",
                     "z-50"
                   )}>
                     <div className="py-3">
                       {item.submenu.map((subitem) => (
-                        <Link
-                          key={subitem.name}
-                          href={subitem.href}
-                          className="block px-5 py-3 text-sm text-gray-200 hover:bg-blue-600/30 hover:text-blue-300 transition-all duration-200 border-l-3 border-transparent hover:border-blue-400"
-                        >
-                          {subitem.name}
-                        </Link>
+                        <div key={subitem.name} className="relative group/sub">
+                          <Link
+                            href={subitem.href}
+                            className={cn(
+                              "flex items-center justify-between px-5 py-3 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 border-l-3 border-transparent hover:border-blue-400",
+                              subitem.submenu && "pr-8"
+                            )}
+                          >
+                            <span>{subitem.name}</span>
+                            {subitem.submenu && (
+                              <ChevronDown className="h-3 w-3 transform -rotate-90" />
+                            )}
+                          </Link>
+                          {/* Nested Submenu */}
+                          {subitem.submenu && (
+                            <div className={cn(
+                              "absolute top-0 left-full ml-1 w-56 bg-white rounded-lg shadow-xl border border-gray-200",
+                              "opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 transform translate-x-2 group-hover/sub:translate-x-0",
+                              "z-60"
+                            )}>
+                              <div className="py-2">
+                                {subitem.submenu.map((nestedItem) => (
+                                  <Link
+                                    key={nestedItem.name}
+                                    href={nestedItem.href}
+                                    className="block px-4 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200"
+                                  >
+                                    {nestedItem.name}
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -109,9 +142,6 @@ export function NavigationBar() {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-4 ml-8">
-            <Button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold px-6 py-2 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-              Get Quote
-            </Button>
             <ThemeToggle />
           </div>
 
@@ -131,7 +161,7 @@ export function NavigationBar() {
                     <div key={item.name} className="space-y-2">
                       <Link
                         href={item.href}
-                        className="text-lg font-medium transition-colors hover:text-primary"
+                        className="text-xl font-medium transition-colors hover:text-primary"
                         onClick={() => setIsOpen(false)}
                       >
                         {item.name}
@@ -139,22 +169,35 @@ export function NavigationBar() {
                       {item.submenu && (
                         <div className="pl-4 space-y-2">
                           {item.submenu.map((subitem) => (
-                            <Link
-                              key={subitem.name}
-                              href={subitem.href}
-                              className="block text-sm text-muted-foreground hover:text-primary transition-colors"
-                              onClick={() => setIsOpen(false)}
-                            >
-                              {subitem.name}
-                            </Link>
+                            <div key={subitem.name} className="space-y-1">
+                              <Link
+                                href={subitem.href}
+                                className="block text-sm text-muted-foreground hover:text-primary transition-colors"
+                                onClick={() => setIsOpen(false)}
+                              >
+                                {subitem.name}
+                              </Link>
+                              {subitem.submenu && (
+                                <div className="pl-4 space-y-1">
+                                  {subitem.submenu.map((nestedItem) => (
+                                    <Link
+                                      key={nestedItem.name}
+                                      href={nestedItem.href}
+                                      className="block text-xs text-muted-foreground hover:text-primary transition-colors pl-2"
+                                      onClick={() => setIsOpen(false)}
+                                    >
+                                      → {nestedItem.name}
+                                    </Link>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
                           ))}
                         </div>
                       )}
                     </div>
                   ))}
-                  <Button className="mt-4 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold rounded-lg shadow-lg">
-                    Get Quote
-                  </Button>
+
                 </nav>
               </SheetContent>
             </Sheet>

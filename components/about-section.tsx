@@ -34,7 +34,7 @@ export function AboutSection() {
           {/* Left content */}
           <div className="space-y-6">
             <div className="space-y-4">
-              <Badge variant="outline">About EVERBRITE</Badge>
+              <Badge variant="outline" className="text-lg px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white border-0 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">About EVERBRITE</Badge>
               <h2 className="text-3xl md:text-4xl font-bold">
                 High Efficacy Leader in
                 <span className="block text-primary">Optoelectronic Products</span>
@@ -74,9 +74,7 @@ export function AboutSection() {
               </ul>
             </div>
 
-            <Button size="lg" className="mt-6">
-              Learn More About Us
-            </Button>
+
           </div>
 
           {/* Right content - Feature grid */}

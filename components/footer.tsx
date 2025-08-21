@@ -1,8 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
-import { MapPin, Phone, Mail, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react'
+import { MapPin, Phone, Mail } from 'lucide-react'
 
 export function Footer() {
   const quickLinks = [
@@ -21,25 +20,13 @@ export function Footer() {
     { name: 'Data Download', href: '#data-download' },
   ]
 
-  const legalLinks = [
-    { name: 'Privacy Policy', href: '/privacy' },
-    { name: 'Terms of Service', href: '/terms' },
-    { name: 'Cookie Policy', href: '/cookies' },
-    { name: 'Warranty', href: '/warranty' },
-  ]
 
-  const socialLinks = [
-    { name: 'Facebook', icon: Facebook, href: '#' },
-    { name: 'Twitter', icon: Twitter, href: '#' },
-    { name: 'Instagram', icon: Instagram, href: '#' },
-    { name: 'LinkedIn', icon: Linkedin, href: '#' },
-  ]
 
   return (
     <footer className="bg-muted/30 border-t">
       <div className="container mx-auto px-4 py-12">
         {/* Main Footer Content */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
@@ -54,8 +41,7 @@ export function Footer() {
                 unoptimized
               />
               <div className="flex flex-col">
-                <span className="text-lg font-bold leading-tight">HUBEI EVERBRITE</span>
-                <span className="text-xs text-muted-foreground leading-tight">OPTO ELECTRONICS CO. LTD</span>
+                              <span className="text-lg font-bold leading-tight">Everbrite</span>
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -112,31 +98,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter & Social */}
-          <div>
-            <h3 className="font-semibold mb-4">Stay Connected</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Subscribe to our newsletter for the latest LED technology updates and special offers.
-            </p>
-            <div className="flex space-x-2 mb-4">
-              <input
-                type="email"
-                placeholder="Your email"
-                className="flex-1 h-9 rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-              />
-              <Button size="sm">Subscribe</Button>
-            </div>
-            <div className="flex space-x-2">
-              {socialLinks.map((social) => (
-                <Button key={social.name} variant="ghost" size="icon" asChild>
-                  <Link href={social.href}>
-                    <social.icon className="h-4 w-4" />
-                    <span className="sr-only">{social.name}</span>
-                  </Link>
-                </Button>
-              ))}
-            </div>
-          </div>
+
         </div>
 
         <Separator className="mb-6" />
@@ -146,17 +108,7 @@ export function Footer() {
           <div className="text-sm text-muted-foreground">
             All rights reserved © EVERBRITE INC. 2023.
           </div>
-          <div className="flex flex-wrap gap-4">
-            {legalLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
-              >
-                {link.name}
-              </Link>
-            ))}
-          </div>
+
         </div>
 
         {/* Certification Badges */}

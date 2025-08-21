@@ -40,7 +40,7 @@ export function ProductsSection() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge variant="outline" className="mb-4">Our Products</Badge>
+          <Badge variant="outline" className="text-lg px-6 py-2 bg-gradient-to-r from-green-500 to-teal-600 text-white border-0 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 mb-4">Our Products</Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             High Efficacy LED Product Families
           </h2>
@@ -72,7 +72,7 @@ export function ProductsSection() {
                 </ul>
                 <div className="pt-4 border-t">
                   <div className="text-lg font-semibold text-primary mb-3">{service.highlight}</div>
-                  <Button variant="outline" className="w-full group/button">
+                  <Button variant="outline" className="w-full group/button bg-gradient-to-r from-blue-500 to-purple-600 text-white border-0 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 font-semibold">
                     View Products
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/button:translate-x-1" />
                   </Button>
@@ -82,49 +82,7 @@ export function ProductsSection() {
           ))}
         </div>
 
-        {/* Additional Services */}
-        <div className="bg-muted/30 rounded-2xl p-8 md:p-12">
-          <div className="grid lg:grid-cols-2 gap-8 items-center">
-            <div>
-              <h3 className="text-2xl md:text-3xl font-bold mb-4">
-                Additional Services We Offer
-              </h3>
-              <p className="text-muted-foreground mb-6">
-                Beyond installation, we provide comprehensive support services to ensure your LED 
-                systems perform optimally throughout their lifespan.
-              </p>
-              <Button size="lg">
-                Request Consultation
-              </Button>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="space-y-3">
-                <h4 className="font-semibold">Design & Consultation</h4>
-                <p className="text-sm text-muted-foreground">
-                  Custom lighting design tailored to your specific needs and preferences.
-                </p>
-              </div>
-              <div className="space-y-3">
-                <h4 className="font-semibold">Maintenance & Support</h4>
-                <p className="text-sm text-muted-foreground">
-                  Ongoing maintenance services to keep your LED systems running efficiently.
-                </p>
-              </div>
-              <div className="space-y-3">
-                <h4 className="font-semibold">Emergency Repairs</h4>
-                <p className="text-sm text-muted-foreground">
-                  24/7 emergency repair services for critical lighting systems.
-                </p>
-              </div>
-              <div className="space-y-3">
-                <h4 className="font-semibold">Energy Audits</h4>
-                <p className="text-sm text-muted-foreground">
-                  Comprehensive energy assessments to maximize your savings potential.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+
       </div>
     </section>
   )

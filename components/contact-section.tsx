@@ -76,7 +76,7 @@ export function ContactSection() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge variant="outline" className="mb-4">Contact Us</Badge>
+          <Badge variant="outline" className="text-lg px-6 py-2 bg-gradient-to-r from-purple-500 to-pink-600 text-white border-0 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 mb-4">Contact Us</Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             Get in Touch with EVERBRITE
           </h2>
@@ -120,17 +120,7 @@ export function ContactSection() {
               </Card>
             ))}
 
-            <Card className="bg-primary text-primary-foreground">
-              <CardContent className="p-6 text-center">
-                <h4 className="font-semibold mb-2">Emergency Services</h4>
-                <p className="text-sm opacity-90 mb-4">
-                  24/7 emergency LED repair and maintenance services available
-                </p>
-                <Button variant="secondary" size="sm">
-                  Call Emergency Line
-                </Button>
-              </CardContent>
-            </Card>
+
           </div>
 
           {/* Contact Form */}
@@ -249,7 +239,7 @@ export function ContactSection() {
                     <Separator />
 
                     <div className="flex flex-col sm:flex-row gap-4">
-                      <Button type="submit" disabled={isSubmitting} className="flex-1">
+                      <Button type="submit" disabled={isSubmitting} className="flex-1 bg-gradient-to-r from-green-500 to-teal-600 text-white border-0 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 font-semibold text-lg py-3">
                         {isSubmitting ? (
                           <>Sending...</>
                         ) : (
@@ -259,7 +249,7 @@ export function ContactSection() {
                           </>
                         )}
                       </Button>
-                      <Button type="button" variant="outline" onClick={() => form.reset()}>
+                      <Button type="button" variant="outline" onClick={() => form.reset()} className="bg-gradient-to-r from-gray-400 to-gray-600 text-white border-0 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 font-semibold text-lg py-3">
                         Clear Form
                       </Button>
                     </div>

@@ -82,7 +82,7 @@ export function Header() {
             <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-lg">M</span>
             </div>
-            <span className="text-xl font-bold">EVERBRITE</span>
+            <span className="text-xl font-bold">Everbrite</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -100,7 +100,6 @@ export function Header() {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-4">
-            <Button>Get Quote</Button>
             <ThemeToggle />
           </div>
 
@@ -126,7 +125,7 @@ export function Header() {
                       {item.name}
                     </Link>
                   ))}
-                  <Button className="mt-4">Get Quote</Button>
+
                 </nav>
               </SheetContent>
             </Sheet>

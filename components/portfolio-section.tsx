@@ -83,7 +83,7 @@ export function PortfolioSection() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge variant="outline" className="mb-4">Cases</Badge>
+          <Badge variant="outline" className="text-lg px-6 py-2 bg-gradient-to-r from-orange-500 to-red-600 text-white border-0 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 mb-4">Cases</Badge>
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             Real-World Project Applications
           </h2>
@@ -94,13 +94,17 @@ export function PortfolioSection() {
         </div>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
           {categories.map((category) => (
             <Button
               key={category.id}
               variant={selectedCategory === category.id ? 'default' : 'outline'}
               onClick={() => setSelectedCategory(category.id)}
-              className="mb-2"
+              className={`mb-2 px-6 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 ${
+                selectedCategory === category.id 
+                  ? 'bg-gradient-to-r from-orange-500 to-red-600 text-white shadow-lg hover:shadow-xl border-0' 
+                  : 'bg-white text-gray-700 border-2 border-gray-300 hover:border-orange-500 hover:text-orange-600 hover:shadow-md'
+              }`}
             >
               {category.name}
             </Button>
@@ -183,18 +187,7 @@ export function PortfolioSection() {
           ))}
         </div>
 
-        {/* CTA Section */}
-        <div className="text-center">
-          <h3 className="text-2xl font-bold mb-4">Ready to Start Your Project?</h3>
-          <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-            Join hundreds of satisfied customers who have transformed their spaces with our LED solutions. 
-            Get a free consultation and custom quote today.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg">Get Free Quote</Button>
-            <Button variant="outline" size="lg">View All Projects</Button>
-          </div>
-        </div>
+
       </div>
     </section>
   )
