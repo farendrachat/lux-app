@@ -108,25 +108,54 @@ export function Header() {
             <ThemeToggle />
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-5 w-5" />
+                <Button 
+                  variant="ghost" 
+                  size="icon"
+                  className="h-10 w-10 border border-border hover:bg-accent"
+                  aria-label="Open navigation menu"
+                >
+                  <Menu className="h-6 w-6" />
                   <span className="sr-only">Toggle menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-                <nav className="flex flex-col space-y-4 mt-6">
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="text-lg font-medium transition-colors hover:text-primary"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-
-                </nav>
+              <SheetContent side="right" className="w-[280px] sm:w-[350px] p-6">
+                <div className="flex flex-col h-full">
+                  {/* Mobile Menu Header */}
+                  <div className="flex items-center mb-8">
+                    <div className="h-6 w-6 bg-primary rounded-lg flex items-center justify-center mr-3">
+                      <span className="text-primary-foreground font-bold text-sm">M</span>
+                    </div>
+                    <span className="text-lg font-bold">Everbrite</span>
+                  </div>
+                  
+                  {/* Mobile Navigation Links */}
+                  <nav className="flex flex-col space-y-1 flex-1 overflow-y-auto">
+                    {navigation.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        className="flex items-center px-3 py-4 text-base font-medium transition-colors hover:text-primary hover:bg-accent rounded-md touch-manipulation min-h-[48px]"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </nav>
+                  
+                  {/* Mobile Contact Info */}
+                  <div className="mt-auto pt-6 border-t">
+                    <div className="flex flex-col space-y-3 text-sm text-muted-foreground">
+                      <div className="flex items-center space-x-2">
+                        <Phone className="h-4 w-4" />
+                        <span>+1 650-668-4570</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Mail className="h-4 w-4" />
+                        <span>sales@manluxled.com</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </SheetContent>
             </Sheet>
           </div>
