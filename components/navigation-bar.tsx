@@ -51,13 +51,31 @@ const navigation = [
   },
   { name: 'Cases', href: '#cases' },
   { name: 'Data Download', href: '#data-download' },
-  { name: 'Careers', href: '#careers' },
   { name: 'Contact Us', href: '#contact' },
 ]
 
 export function NavigationBar() {
   const [isOpen, setIsOpen] = useState(false)
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null)
+
+  const handleHashLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const href = e.currentTarget.getAttribute('href')
+    if (href && href.startsWith('#')) {
+      // Prevent default to ensure we control the navigation
+      e.preventDefault()
+      
+      // Update the URL immediately
+      window.location.hash = href
+      
+      // Trigger hashchange event immediately
+      window.dispatchEvent(new Event('hashchange'))
+    }
+  }
+
+  const handleMobileLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setIsOpen(false)
+    handleHashLinkClick(e)
+  }
 
   return (
     <nav className="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-40">
@@ -79,6 +97,7 @@ export function NavigationBar() {
                     "hover:text-blue-600 hover:bg-blue-50 rounded-md transform hover:scale-105",
                     "text-gray-700 border-b-2 border-transparent hover:border-blue-400"
                   )}
+                  onClick={handleHashLinkClick}
                 >
                   <span>{item.name}</span>
                   {item.submenu && (
@@ -105,6 +124,7 @@ export function NavigationBar() {
                               "flex items-center justify-between px-5 py-3 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 border-l-3 border-transparent hover:border-blue-400",
                               subitem.submenu && "pr-8"
                             )}
+                            onClick={handleHashLinkClick}
                           >
                             <span>{subitem.name}</span>
                             {subitem.submenu && (
@@ -124,6 +144,7 @@ export function NavigationBar() {
                                     key={nestedItem.name}
                                     href={nestedItem.href}
                                     className="block px-4 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200"
+                                    onClick={handleHashLinkClick}
                                   >
                                     {nestedItem.name}
                                   </Link>
@@ -162,7 +183,7 @@ export function NavigationBar() {
                       <Link
                         href={item.href}
                         className="text-xl font-medium transition-colors hover:text-primary"
-                        onClick={() => setIsOpen(false)}
+                        onClick={handleMobileLinkClick}
                       >
                         {item.name}
                       </Link>
@@ -173,7 +194,7 @@ export function NavigationBar() {
                               <Link
                                 href={subitem.href}
                                 className="block text-sm text-muted-foreground hover:text-primary transition-colors"
-                                onClick={() => setIsOpen(false)}
+                                onClick={handleMobileLinkClick}
                               >
                                 {subitem.name}
                               </Link>
@@ -184,7 +205,7 @@ export function NavigationBar() {
                                       key={nestedItem.name}
                                       href={nestedItem.href}
                                       className="block text-xs text-muted-foreground hover:text-primary transition-colors pl-2"
-                                      onClick={() => setIsOpen(false)}
+                                      onClick={handleMobileLinkClick}
                                     >
                                       → {nestedItem.name}
                                     </Link>

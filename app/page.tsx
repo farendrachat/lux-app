@@ -35,7 +35,7 @@ export default function Home() {
 
   const handleCloseProduct = () => {
     setActiveProduct(null)
-    window.history.pushState('', '', window.location.pathname)
+    window.history.pushState(null, '', window.location.pathname)
   }
 
   return (

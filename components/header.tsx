@@ -47,7 +47,6 @@ export function Header() {
     },
     { name: 'Cases', href: '#cases' },
     { name: 'Data Download', href: '#data-download' },
-    { name: 'Careers', href: '#careers' },
     { name: 'Contact Us', href: '#contact' },
   ]
 
